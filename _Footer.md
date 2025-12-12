@@ -1,6 +1,4 @@
 <div align="center">
-
-# **UltimaWorks**  
-Building the future of **_Ultima Development_** — **one tool**, **one asset**, **one shard** at a time.
-
+**UltimaWorks**  
+_“We do not merely preserve old worlds — we arm those who would rewrite them.”_
 </div>
