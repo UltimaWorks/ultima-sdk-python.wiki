@@ -1,14 +1,15 @@
 # Installation Guide
 
-## 📦 Prerequisites
+## Prerequisites
 
 Before installing Ultima SDK Python, ensure you have:
 
-* **Python 3.7 or higher** - Check with `python --version`
-* **pip** - Python package installer
-* **Ultima Online client** - A valid UO client installation
+- **Python 3.10 or higher** - Check with `python --version`
+- **pip** - Python package installer
+- **Pillow 10.0+** - Required for image rendering
+- **Ultima Online client** - A valid UO client installation
 
-## 🚀 Quick Install
+## Quick Install
 
 ### Option 1: Install from Source (Recommended)
 
@@ -20,188 +21,56 @@ cd ultima-sdk-python
 pip install -e .
 ```
 
-This allows you to make changes to the code and see them immediately.
+This will automatically install all dependencies including Pillow. Any changes to the source code will be reflected immediately without reinstalling.
 
-### Option 2: Direct Installation
-
-Install directly using setup.py:
-
-```bash
-git clone https://github.com/UltimaWorks/ultima-sdk-python.git
-cd ultima-sdk-python
-python setup.py install
-```
-
-### Option 3: PyPI (Coming Soon)
-
-Once available on PyPI:
+### Option 2: Install from PyPI (Coming Soon)
 
 ```bash
 pip install ultima-sdk-python
 ```
 
-## ⚙️ Configuration
+## Version Compatibility
 
-### Setting Up UO Client Directory
+| SDK Version | Python | Status |
+|---|---|---|
+| 1.1.0+ | 3.10-3.13 | Supported |
+| 1.0.x | 3.8-3.12 | Legacy |
 
-The SDK needs to know where your Ultima Online client is located.
+## Requirements Details
 
-#### Automatic Detection (Windows)
+### Python
 
-On Windows, the SDK will automatically detect your UO installation from the registry:
+- **Minimum:** Python 3.10
+- **Recommended:** Python 3.12+
+- **Supported versions:** 3.10, 3.11, 3.12, 3.13
 
-```python
-from ultima_sdk import Files
+Python 3.8 and 3.9 are no longer supported as of v1.1.0.
 
-# This will auto-detect on Windows
-Files.initialize()
-```
+### Pillow
 
-#### Manual Configuration
-
-For Linux/macOS or custom installations:
-
-```python
-from ultima_sdk import Files
-
-# Explicitly set the directory
-Files.initialize("/path/to/Ultima Online")
-```
-
-Or set the `UO_DIR` environment variable:
+Pillow 10.0+ is required for all image rendering operations. It will be installed automatically via `pip install -e .`
 
 ```bash
-export UO_DIR="/path/to/Ultima Online"
+pip install pillow>=10.0.0
 ```
 
-```python
-import os
-from ultima_sdk import Files
+### Ultima Online Client
 
-# Will use UO_DIR environment variable
-Files.initialize()
-```
+You must have a copy of Ultima Online client files. The SDK reads `.mul`, `.idx`, and `.uop` files from your client installation.
 
-### Verify Installation
+- **Windows:** Auto-detected via registry
+- **Linux/macOS:** Requires manual path configuration
 
-Test that everything is working:
+## Post-Installation
 
-```python
-from ultima_sdk import Files
-
-# Initialize
-Files.initialize("/path/to/Ultima Online")
-
-# Try to get a file path
-art_path = Files.get_file_path("art.mul")
-print(f"Found art.mul at: {art_path}")
-```
-
-If this prints a valid path, you're all set!
-
-## 📝 Required UO Files
-
-The SDK works with standard UO client files:
-
-### MUL Files (Classic Format)
-* `art.mul` / `artidx.mul` - Static art and land tiles
-* `anim.mul` / `anim.idx` - Character animations
-* `gump.mul` / `gumpidx.mul` - UI graphics
-* `map*.mul` - Map terrain data
-* `statics*.mul` / `staidx*.mul` - Static objects
-* `tiledata.mul` - Tile properties
-* `hues.mul` - Color palettes
-* `sound.mul` / `soundidx.mul` - Audio files
-* `skills.mul` / `skills.idx` - Skill definitions
-
-### UOP Files (Modern Format)
-The SDK also supports modern UOP format files:
-* `*.uop` files (enhanced client format)
-
-## 🔧 Development Installation
-
-For contributors and developers:
+Verify the installation:
 
 ```bash
-git clone https://github.com/UltimaWorks/ultima-sdk-python.git
-cd ultima-sdk-python
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install in editable mode with dev dependencies
-pip install -e .
-pip install -r requirements.txt
-
-# Run tests
-python -m pytest tests/
+python -c "from ultima_sdk import Files, Art; print('SDK installed successfully!')"
 ```
 
-## 🐞 Troubleshooting
+## Next Steps
 
-### "Client directory not found"
-
-**Problem**: SDK can't locate your UO client.
-
-**Solution**:
-1. Explicitly set the path: `Files.initialize("/full/path/to/UO")`
-2. Check the directory contains `art.mul` or `client.exe`
-3. Set the `UO_DIR` environment variable
-
-### "File not found: art.mul"
-
-**Problem**: Missing required client files.
-
-**Solution**:
-1. Ensure your UO client is complete and up-to-date
-2. Check file permissions
-3. Verify the directory path is correct
-
-### Import Errors
-
-**Problem**: `ModuleNotFoundError: No module named 'ultima_sdk'`
-
-**Solution**:
-1. Ensure you've installed the package: `pip install -e .`
-2. Check you're using the correct Python environment
-3. Verify installation: `pip list | grep ultima`
-
-### Permission Errors
-
-**Problem**: Can't read client files.
-
-**Solution**:
-1. Check file permissions: `ls -la /path/to/UO`
-2. Run with appropriate permissions
-3. Copy files to a location with read access
-
-## 🔄 Updating
-
-To update to the latest version:
-
-```bash
-cd ultima-sdk-python
-git pull origin main
-pip install -e . --upgrade
-```
-
-## ✅ Next Steps
-
-Now that you have Ultima SDK Python installed:
-
-1. **[[Quick Start]]** - Get coding in 5 minutes
-2. **[[Configuration]]** - Advanced setup options
-3. **[[Examples & Tutorials]]** - Learn by example
-4. **[[API Reference]]** - Complete module documentation
-
-## 📚 Additional Resources
-
-* [GitHub Repository](https://github.com/UltimaWorks/ultima-sdk-python)
-* [Report Issues](https://github.com/UltimaWorks/ultima-sdk-python/issues)
-* [Discussions](https://github.com/UltimaWorks/ultima-sdk-python/discussions)
-* [[Troubleshooting]] - Common issues and solutions
-
----
-
-**Having trouble?** Check the [[Troubleshooting]] page or ask in [Discussions](https://github.com/UltimaWorks/ultima-sdk-python/discussions).
+- [Quick Start](Quick-Start) - Get up and running in 5 minutes
+- [Configuration](Configuration) - Set up your client directory
+- [SDK Modules](SDK-Modules) - Explore available modules
