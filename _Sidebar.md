@@ -1,4 +1,4 @@
-### 📚 [Home](Home)
+## 📚 [[Home]] (Home)
 
 ---
 
@@ -18,7 +18,10 @@
 * [[Gumps Module]]
 * [[Map Module]]
 * [[Sound Module]]
-* [[Client Module]]
+* [[Skills Module]]
+* [[Light Module]]
+* [[Multis Module]]
+* [[Textures Module]]
 
 ---
 
