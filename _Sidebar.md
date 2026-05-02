@@ -25,15 +25,6 @@
 
 ---
 
-### 🎯 Advanced Topics
-* [[Working with Images]]
-* [[Map Rendering]]
-* [[Animation Processing]]
-* [[Multi Objects]]
-* [[Binary File Formats]]
-
----
-
 ### 💻 Development
 * [[API Reference]]
 * [[Examples & Tutorials]]
