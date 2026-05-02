@@ -2,132 +2,133 @@
 
 ## 🎮 Your Gateway to Ultima Online Client Data
 
-Ultima SDK Python is a comprehensive 1:1 conversion of the C# Ultima Online SDK into pure Python. This library provides complete access to all Ultima Online client data files, enabling developers to build tools, create custom content, and analyze game assets programmatically.
+Ultima SDK Python is a comprehensive 1:1 conversion of the C# Ultima Online SDK into pure Python. This library provides complete access to all Ultima Online client data files (`.mul`, `.idx`, `.uop` formats), enabling developers to build tools, create custom content, and analyze game assets programmatically.
 
-## 📚 Documentation Navigation
+**Version:** v1.1.0 | **License:** Pickleware | **Status:** Active Development
+
+---
+
+## 📚 Quick Navigation
 
 ### Getting Started
-* [[Installation Guide]] - Install and configure Ultima SDK Python
-* [[Quick Start]] - Get up and running in 5 minutes
-* [[Configuration]] - Client directory setup and environment configuration
+* **[Installation Guide](Installation-Guide)** - Install and configure Ultima SDK Python
+* **[Quick Start](Quick-Start)** - Get up and running in 5 minutes with working code examples
+* **[Configuration](Configuration)** - Client directory setup and environment configuration
 
 ### Core Modules
-* [[Files Module]] - File management and path resolution
-* [[TileData Module]] - Access tile properties and item information
-* [[Hues Module]] - Color palettes and hue management
-* [[Art Module]] - Static art and land tiles
-* [[Animations Module]] - Character animations and body types
-* [[Gumps Module]] - UI graphics and interface elements
-* [[Map Module]] - Map data and terrain information
-* [[Sound Module]] - Audio and music files
-* [[Client Module]] - Interact with running UO client
+* **[Files Module](Files-Module)** - File management and path resolution
+* **[TileData Module](TileData-Module)** - Terrain and static item properties
+* **[Art Module](Art-Module)** - Static art and land tile graphics
+* **[Hues Module](Hues-Module)** - Color palettes and hue management
+* **[Animations Module](Animations-Module)** - Character and creature animations
+* **[Gumps Module](Gumps-Module)** - UI graphics and interface elements
+* **[Map Module](Map-Module)** - Terrain data and static placement
+* **[Sound Module](Sound-Module)** - Audio and music files
+* **[Skills Module](Skills-Module)** - Skill definitions and metadata
+* **[Light Module](Light-Module)** - Dynamic lighting data
 
 ### Advanced Topics
-* [[Working with Images]] - Rendering and exporting graphics
-* [[Map Rendering]] - Create custom maps and minimaps
-* [[Animation Processing]] - Extract and manipulate animations
-* [[Multi Objects]] - Houses, ships, and composite structures
-* [[Binary File Formats]] - Understanding UO file structures
+* **[Working with Images](Working-with-Images)** - Rendering and exporting graphics
+* **[Map Rendering](Map-Rendering)** - Create custom maps and minimaps
+* **[Animation Processing](Animation-Processing)** - Extract and manipulate animations
+* **[Multi Objects](Multi-Objects)** - Houses, ships, and composite structures
+* **[Binary File Formats](Binary-File-Formats)** - Understanding UO file structure
 
 ### Development
-* [[API Reference]] - Complete API documentation
-* [[Examples & Tutorials]] - Practical code examples
-* [[Migration from C# SDK]] - Guide for C# SDK users
-* [[Contributing Guide]] - How to contribute to the project
-* [[Testing]] - Running and writing tests
+* **[API Reference](API-Reference)** - Complete module and class documentation
+* **[Examples & Tutorials](Examples-&-Tutorials)** - 30+ practical code examples
+* **[Migration from C# SDK](Migration-from-C-Sharp-SDK)** - Guide for C# developers
+* **[Contributing Guide](Contributing-Guide)** - How to contribute to the project
+* **[Testing](Testing)** - Writing and running tests
 
 ### Resources
-* [[Troubleshooting]] - Common issues and solutions
-* [[FAQ]] - Frequently asked questions
-* [[Performance Tips]] - Optimization best practices
-* [[Changelog]] - Version history and updates
+* **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+* **[FAQ](FAQ)** - Frequently asked questions
+* **[Performance Tips](Performance-Tips)** - Optimization best practices
+* **[Changelog](Changelog)** - Version history and release notes
+
+---
 
 ## 🚀 Quick Example
 
 ```python
-from ultima_sdk import Files, Art, TileData, Hues
+from ultima_sdk import Files, TileData, Art, Hues, Animations
 
-# Initialize with your UO client directory
-Files.initialize("/path/to/Ultima Online")
+# Initialize with auto-detection (Windows) or manual path
+Files.initialize()
+# Or: Files.initialize("/path/to/Ultima Online")
 
-# Load modules
+# Load game data
 TileData.initialize()
 Hues.initialize()
 Art.initialize()
+Animations.initialize()
 
-# Get tile information
-land_tile = TileData.get_land_tile(0)
-print(f"Land: {land_tile['name']}, Flags: {hex(land_tile['flags'])}")
+# Get land tile info
+land_tile = TileData.get_land_tile(0)  # Grass
+print(f"Tile: {land_tile.name}, Flags: {hex(land_tile.flags)}")
 
-# Load art with hue
-art_data = Art.get_art(0x4001)
-hue = Hues.get_hue(0)
+# Load and render art
+art = Art.get_art(0x4001)
+if art:
+    img = art.to_image()  # PIL Image
+    img.save("item.png")
+
+# Load animation frame
+anim = Animations.get_animation(body=1, action=0, direction=0)
 ```
 
-## 🌟 Features
+---
 
-* **Complete Coverage** - Access to all UO client file formats
-* **Pure Python** - No external dependencies beyond standard library
-* **Cross-Platform** - Works on Windows, Linux, and macOS
-* **Well-Documented** - Extensive documentation and examples
-* **Type-Safe** - Proper error handling and validation
-* **Performance** - Optimized for speed with lazy loading
+## 🌟 Key Features
 
-## 📦 What's Inside
+✅ **Complete Coverage** - Access to all Ultima Online client file formats  
+✅ **Pure Python** - No C# dependencies, cross-platform  
+✅ **Modern Format Support** - Both legacy `.mul/.idx` and `.uop` formats  
+✅ **Type-Safe** - Full type hints and error handling  
+✅ **Well-Documented** - 30+ examples for every module  
+✅ **Performance-Optimized** - Lazy loading and efficient caching  
+✅ **Auto-Detection** - Windows registry lookup for client installation  
 
-### Asset Access
-* **Graphics**: Static art, land tiles, gumps, textures, light sources
-* **Animations**: Character animations with all body types and actions
-* **Maps**: Terrain data for all facets (Felucca, Trammel, etc.)
-* **Sound**: Music and sound effects
-* **Data**: Tile properties, hues, skills, strings
+---
 
-### File Formats Supported
-* MUL files (art.mul, map.mul, statics.mul, etc.)
-* UOP files (Modern UO format)
-* IDX index files
-* Binary data structures
+## 📦 What You Can Do
 
-## 🔧 Use Cases
+**Asset Management**
+- Extract graphics (art, gumps, textures, animations)
+- Read and export tile properties
+- Manage color palettes and hues
+- Process map data and static placement
 
-* **Server Development** - Extract assets for custom shards
-* **Tool Creation** - Build editors, viewers, and converters
-* **Data Analysis** - Analyze game content and statistics
-* **Asset Export** - Extract graphics and sounds
-* **Map Rendering** - Generate custom maps and minimaps
-* **Bot Development** - Client automation and scripting
+**Tool Development**
+- Build UO client tools and utilities
+- Create custom asset pipelines
+- Render maps and minimaps
+- Analyze game data
 
-## 💡 Project Goals
+**Server Development**
+- Access tile and skill definitions
+- Load animation data
+- Work with multi objects
+- Support custom content
 
-1. **API Compatibility** - Maintain compatibility with C# SDK patterns
-2. **Python Idioms** - Follow Pythonic conventions and best practices
-3. **Documentation** - Comprehensive guides and examples
-4. **Testing** - Full test coverage for reliability
-5. **Community** - Active maintenance and community support
-
-## 🤝 Getting Help
-
-* **Issues**: Report bugs on [GitHub Issues](https://github.com/UltimaWorks/ultima-sdk-python/issues)
-* **Discussions**: Ask questions in [GitHub Discussions](https://github.com/UltimaWorks/ultima-sdk-python/discussions)
-* **Wiki**: Browse this wiki for detailed documentation
-* **Examples**: Check the `examples/` directory in the repository
-
-## 📖 About This Wiki
-
-This wiki is the official documentation for Ultima SDK Python. It's organized to help you:
-
-* **Learn** - Step-by-step tutorials and guides
-* **Reference** - Complete API documentation
-* **Understand** - Architecture and design decisions
-* **Contribute** - Guidelines for contributing
+---
 
 ## 🔗 Quick Links
 
-* [Repository](https://github.com/UltimaWorks/ultima-sdk-python)
+* [GitHub Repository](https://github.com/UltimaWorks/ultima-sdk-python)
 * [PyPI Package](https://pypi.org/project/ultima-sdk-python/) (Coming soon)
-* [Original C# SDK](https://github.com/jedi661/UoFiddlerPixel)
+* [Issue Tracker](https://github.com/UltimaWorks/ultima-sdk-python/issues)
+* [Discussions](https://github.com/UltimaWorks/ultima-sdk-python/discussions)
+* [Original C# SDK](https://github.com/jedi661/UOFiddler)
 * [License](https://github.com/UltimaWorks/ultima-sdk-python/blob/main/LICENSE)
 
 ---
 
-**Ready to get started?** Head over to the [[Installation Guide]] to install Ultima SDK Python and begin exploring Ultima Online's rich asset library!
+## ⚡ Getting Started
+
+**Ready to begin?** Head to the [Installation Guide](Installation-Guide) to set up Ultima SDK Python on your system.
+
+**Want quick results?** Check out the [Quick Start](Quick-Start) guide for a working 5-minute example.
+
+**Looking for specific examples?** Browse [30+ code examples](Examples-&-Tutorials) covering every module.
